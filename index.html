@@ -384,6 +384,11 @@ body .wallet .wsw button img.em{width:24px;height:24px;vertical-align:0}
 [data-do=part]{display:flex;flex-direction:column;align-items:center;gap:4px}
 @media(max-width:560px){body.app .trio{gap:6px}body.app .trio .stat{padding:12px 3px;min-width:0}body.app .stat b{font-size:clamp(11px,3.3vw,16px);letter-spacing:-.02em;max-width:100%}}
 .splash{z-index:8;transition:opacity .4s}.splash.bye{opacity:0;pointer-events:none}
+*{touch-action:manipulation}
+html,body{overscroll-behavior:none}
+html{overflow-x:hidden;overflow-x:clip}body,body.app,body:not(.app){overflow-x:clip;min-height:100vh;min-height:100dvh}
+html:has(dialog[open]){overflow:hidden}dialog,dialog>form{overscroll-behavior:contain}
+body:not(.app) main.onb,body:not(.app) main.pickl{min-height:100vh;min-height:100dvh}
 </style></head><body><div id="root"></div><div class="splash" role="status" aria-label="Loading Moniva"><img src="icons/icon-192.png" alt=""><h1>Moniva</h1><p>Your money, your way.</p><div class="dots"><i></i><i></i><i></i></div><div class="madeby">made with ♡ by<b>luvveia</b></div></div><script>(()=>{const t=Date.now(),p=document.querySelector('.splash'),r=document.getElementById('root'),i=setInterval(()=>{const a=Date.now()-t;if((a>1800&&r.children.length)||a>8000){clearInterval(i);p.classList.add('bye');setTimeout(()=>p.remove(),450)}},100)})()</script><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script src="emoji.js"></script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
