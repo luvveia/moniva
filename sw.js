@@ -1,5 +1,5 @@
 // Change the version number each time you upload a new build.
-const V='moniva-v1';
+const V='moniva-v6';
 const G='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/favicon-32.png','icons/apple-touch-icon.png',G+'app.js',G+'auth.js',G+'firestore.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
