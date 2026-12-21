@@ -354,8 +354,38 @@ body:not(.app) main.pickl{min-height:100vh;min-height:100dvh;margin:0 auto;paddi
 .splash .madeby b,body .by b,body.app nav .by b,body.app main .by b{font:700 22px/1.3 'Segoe Script','LuvSig',cursive}
 body.app main .by,body.app[data-nav=side] main .by{display:flex;margin-top:14px}
 body.app nav .by,body.app[data-nav=side] nav .by{display:none}
-</style></head><body><div id="root"><div class="splash" role="status" aria-label="Loading Moniva"><img src="icons/icon-192.png" alt=""><h1>Moniva</h1><p>Your money, your way.</p><div class="dots"><i></i><i></i><i></i></div><div class="madeby">made with ♡ by<b>luvveia</b></div></div></div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
-<script type="module">
+dialog{max-height:min(92vh,92dvh);width:min(420px,94vw);border-radius:28px}
+dialog:has(>form){padding:0;overflow:hidden}dialog[open]:has(>form){display:flex;flex-direction:column}
+dialog>form{overflow-y:auto;min-height:0;padding:0 18px;scrollbar-width:none;overscroll-behavior:contain}dialog>form::-webkit-scrollbar{display:none}
+dialog>form .head{position:sticky;top:0;z-index:3;margin:0 -18px 14px;padding:15px;font-size:18px}
+dialog>form .foot{position:sticky;bottom:0;z-index:3;flex-wrap:nowrap;margin:0 -18px;padding:12px 18px 16px;background:var(--card);border-top:1px solid var(--line)}
+dialog>form .foot button{height:46px}
+dialog label{margin-bottom:10px;font-size:13px}dialog input{padding:10px 14px;border-radius:14px;font-size:16px}
+dialog .money input{font-size:26px;padding:8px}
+dialog fieldset{margin-bottom:12px}dialog legend{font-size:13px;padding:0}
+dialog .chips{display:flex;flex-wrap:wrap;gap:6px}
+dialog .chips label>span{width:auto;height:auto;flex-direction:row;gap:6px;padding:6px 12px 6px 8px;border-radius:99px;font-size:13px;box-shadow:none;transform:none}
+dialog .chips i{width:22px;height:22px;font-size:15px;background:none}
+dialog .chips input:checked+span{background:var(--a);border-color:var(--a);color:var(--on);box-shadow:none;transform:none}
+dialog>form{padding-bottom:12px}
+dialog>form .head.bar{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:6px;padding:12px}
+dialog>form .head.bar h3{margin:0;font-size:16px;color:inherit}
+dialog>form .head.bar button{height:38px;padding:0;font-size:14px;border-radius:99px;border:0;box-shadow:none;background:#ffffff26;color:var(--on,#fff)}
+dialog>form .head.bar .save-btn{background:#fff;color:#1f2a44;font-weight:800}
+img.em{width:1.25em;height:1.25em;vertical-align:-.25em;object-fit:contain;filter:drop-shadow(0 2px 2px #0003);-webkit-user-drag:none}
+body .gl:has(>img.em),body.app .gl:has(>img.em),.onb .gl:has(>img.em){background:linear-gradient(160deg,#fff,#e9edf7);box-shadow:inset 0 0 0 1px #ffffffcc,0 4px 10px #0b122618}
+.gl>img.em{width:76%;height:76%;vertical-align:0}.gl:has(>img.em)::before{display:none}
+.wname i img.em{width:30px;height:30px;vertical-align:0}.sphero i img.em{width:46px;height:46px}
+dialog .chips i{width:24px;height:24px}dialog .chips i img.em{width:24px;height:24px;vertical-align:0}
+.ideas b img.em,.start .hello img.em{width:40px;height:40px}
+body .wallet .wsw button img.em{width:24px;height:24px;vertical-align:0}
+[data-do=part][data-id]::before{content:"";width:24px;height:24px;background:center/contain no-repeat}
+[data-do=part][data-id="1"]::before{background-image:var(--e1)}[data-do=part][data-id="2"]::before{background-image:var(--e2)}[data-do=part][data-id="3"]::before{background-image:var(--e3)}[data-do=part][data-id="4"]::before{background-image:var(--e4)}
+[data-do=part]{display:flex;flex-direction:column;align-items:center;gap:4px}
+@media(max-width:560px){body.app .trio{gap:6px}body.app .trio .stat{padding:12px 3px;min-width:0}body.app .stat b{font-size:clamp(11px,3.3vw,16px);letter-spacing:-.02em;max-width:100%}}
+.splash{z-index:8;transition:opacity .4s}.splash.bye{opacity:0;pointer-events:none}
+</style></head><body><div id="root"></div><div class="splash" role="status" aria-label="Loading Moniva"><img src="icons/icon-192.png" alt=""><h1>Moniva</h1><p>Your money, your way.</p><div class="dots"><i></i><i></i><i></i></div><div class="madeby">made with ♡ by<b>luvveia</b></div></div><script>(()=>{const t=Date.now(),p=document.querySelector('.splash'),r=document.getElementById('root'),i=setInterval(()=>{const a=Date.now()-t;if((a>1800&&r.children.length)||a>8000){clearInterval(i);p.classList.add('bye');setTimeout(()=>p.remove(),450)}},100)})()</script><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="emoji.js"></script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import*as A from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import*as F from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -408,7 +438,7 @@ const creditMine=()=>{if(!user)return;const p=spaces.find(x=>isP(x)&&x.members[u
 const popReq=()=>{const d=$('#dlg');if(!d||d.open||!user)return;const r=pendingFor().find(x=>!shownReq.has(x.id));if(!r)return;shownReq.add(r.id);const w=wsOf(r.wid);d.oncancel=null;d.innerHTML=`<h3 class="head">💸 Money request</h3><p><b>${esc(r.recvName)}</b> is asking you for <b>${money(r.amt)}</b>${r.note?' for '+esc(r.note):''}.</p><p class="mute">${w?esc(wl(w)):''}</p><p>Did you give it?</p><div class="row"><button id="rl">Later</button><button id="rd">No</button><button id="rg" class="p grow">I gave it</button></div>`;$('#rl').onclick=()=>d.close();$('#rd').onclick=()=>{d.close();acts.decline(r.id)};$('#rg').onclick=()=>{d.close();acts.give(r.id)};d.showModal()};
 const EXTRA={Cash:'💵',GCash:'📱',Bank:'🏦',editor:'✏️',viewer:'👀',Add:'➕',Withdraw:'➖',light:'☀️',dark:'🌙',On:'🔔',Off:'🔕'};
 function chips(k,l,v,opt){const sel=opt.includes(v)?v:opt[0];return`<fieldset><legend>${l}</legend><div class="chips">${opt.map((o,i)=>{const m=o.match(/^(\p{Extended_Pictographic}\S*)\s*(.*)$/u),ic=m?m[1]:EXTRA[o]||'',name=m?m[2]:o;return`<label><input type="radio" name="${k}" value="${esc(o)}" ${o==sel?'checked':''}><span>${ic?`<i style="--h:${(i*47+200)%360}">${esc(ic)}</i>`:''}${esc(name)}</span></label>`}).join('')}</div></fieldset>`}
-function form(title,fields,done){const d=$('#dlg');d.innerHTML=`<form><h3 class="head">${esc(title)}</h3>${fields.map(([k,l,t='text',v='',opt])=>opt?chips(k,l,v,opt):`<label class="${k=='amt'||k=='n'?'money':''}">${l}<input name="${k}" type="${t}" value="${esc(v)}" ${t=='number'?'step="0.01" min="0.01" placeholder="0.00" inputmode="decimal"':''} ${k=='note'||k=='title'?'':'required'} maxlength="120"></label>`).join('')}<div class="row foot"><button type="button" id="x">Cancel</button><button class="p grow">Save</button></div></form>`;
+function form(title,fields,done){const d=$('#dlg');d.innerHTML=`<form><div class="head bar"><button type="button" id="x">Cancel</button><h3>${esc(title)}</h3><button class="save-btn">Save</button></div>${fields.map(([k,l,t='text',v='',opt])=>opt?chips(k,l,v,opt):`<label class="${k=='amt'||k=='n'?'money':''}">${l}<input name="${k}" type="${t}" value="${esc(v)}" ${t=='number'?'step="0.01" min="0.01" placeholder="0.00" inputmode="decimal"':''} ${k=='note'||k=='title'?'':'required'} maxlength="120"></label>`).join('')}</form>`;
 $('#x').onclick=()=>d.close();d.oncancel=null;d.querySelector('form').onsubmit=e=>{e.preventDefault();d.close();run(()=>done(Object.fromEntries(new FormData(e.target))),'Saved')};d.showModal()}
 const ask=(m,link)=>new Promise(r=>{const d=$('#dlg');d.innerHTML=`<p>${esc(m)}</p>${link?`<input readonly style="width:100%" value="${esc(link)}">`:''}<div class="row"><button id="no">Cancel</button><button id="yes" class="p grow">OK</button></div>`;d.oncancel=()=>r(false);$('#no').onclick=()=>{d.close();r(false)};$('#yes').onclick=()=>{d.close();r(true)};d.showModal()});
 const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',tx:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',add:'M12 5v14M5 12h14',plans:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',spaces:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3 3 0 0 1 0 6M18 14c3 .5 4 3 4 6',me:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6',income:'M12 4v15M6 13l6 6 6-6',expense:'M12 20V5M6 11l6-6 6 6',transfer:'M4 8h15l-4-4M20 16H5l4 4'};
